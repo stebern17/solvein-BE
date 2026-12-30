@@ -31,6 +31,25 @@
       "type": "component",
       "component": "service.service-point",
       "repeatable": true
+    },
+    "portofolios": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::portofolio.portofolio",
+      "mappedBy": "services"
+    },
+    "Overviews": {
+      "type": "text"
+    },
+    "Overviews_image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
     }
   }
 }

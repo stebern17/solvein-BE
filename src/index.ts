@@ -1,20 +1,50 @@
-// import type { Core } from '@strapi/strapi';
-
+import { env } from "process";
 export default {
-  /**
-   * An asynchronous register function that runs before
-   * your application is initialized.
-   *
-   * This gives you an opportunity to extend code.
-   */
-  register(/* { strapi }: { strapi: Core.Strapi } */) {},
+  register({ strapi }) {
+    strapi.documents.use(async (context, next) => {
+      const result = await next();
 
-  /**
-   * An asynchronous bootstrap function that runs before
-   * your application gets started.
-   *
-   * This gives you an opportunity to set up your data model,
-   * run jobs, or perform some special logic.
-   */
-  bootstrap(/* { strapi }: { strapi: Core.Strapi } */) {},
+      // DEBUG: cek semua aktivitas Document Service
+      strapi.log.info(
+        `[DEBUG] UID: ${context.uid} | ACTION: ${context.action}`
+      );
+
+      if (
+  context.uid === "api::submited-form.submited-form" &&
+  context.action === "create"
+) {
+        strapi.log.info("[DEBUG] Submitted Form detected!");
+
+        try {
+          await strapi.plugin("email").service("email").send({
+            to: env.EMAIL_TO,
+            subject: "New Form Submission - Solvein",
+            text: `
+NEW FORM SUBMISSION - SOLVEIN
+
+Name: ${result.Name || "-"}
+Email: ${result.Email || "-"}
+Subject: ${result.Subject || "-"}
+Message: ${result.Message || "-"}
+WhatsApp Number: ${result.WhatsappNumber || "-"}
+
+Document ID: ${result.documentId}
+            `,
+          });
+
+          strapi.log.info(
+            "[SUCCESS] Submission notification email sent!"
+          );
+        } catch (error) {
+          strapi.log.error(
+            `[EMAIL ERROR] ${error.message}`
+          );
+        }
+      }
+
+      return result;
+    });
+  },
+
+  bootstrap() {},
 };

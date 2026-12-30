@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "sections": {
+    "collectionTypes": {
+      "groups": [
+        {
+          "parent": null,
+          "name": "Article",
+          "id": "grp_23fa96db3a294d919119ee03",
+          "children": [
+            {
+              "uid": "api::article.article",
+              "type": "contentType"
+            },
+            {
+              "uid": "api::article-category.article-category",
+              "type": "contentType"
+            }
+          ]
+        }
+      ]
+    },
+    "singleTypes": {
+      "groups": []
+    }
+  }
+}
