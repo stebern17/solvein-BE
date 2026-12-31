@@ -27,6 +27,16 @@
         "audios"
       ]
     },
+    "Icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
     "Point": {
       "type": "component",
       "component": "service.service-point",
